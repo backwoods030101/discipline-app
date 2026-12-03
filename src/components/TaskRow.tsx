@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Check, Pencil } from 'lucide-react'
 import type { Task } from '@/game/types'
 import { CLASS_MAP, XP_BY_DIFFICULTY } from '@/game/data'
+import { playXpSound } from '@/game/sound'
 import { ClassIcon } from './ui-bits'
 import { useGame } from '@/hooks/useGame'
 
@@ -18,6 +19,7 @@ export function TaskRow({ task, done, onEdit }: { task: Task; done: boolean; onE
     }
     const gained = completeTask(task)
     if (gained) {
+      playXpSound()
       setFloater(gained)
       setTimeout(() => setFloater(null), 950)
     }

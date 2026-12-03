@@ -9,6 +9,8 @@ import { Tour } from '@/components/Tour'
 import { TodaySection } from '@/sections/TodaySection'
 import { GoalsSection } from '@/sections/GoalsSection'
 import { CharacterSection } from '@/sections/CharacterSection'
+import { AchievementToasts } from '@/components/Achievements'
+import { metrikaGoal } from '@/game/metrika'
 
 const ONBOARDED_KEY = 'discipline-path-onboarded'
 const TOUR_KEY = 'discipline-path-tour-done'
@@ -35,6 +37,7 @@ export default function App() {
 
   const finishTour = () => {
     localStorage.setItem(TOUR_KEY, '1')
+    metrikaGoal('tour_done')
     setTour(false)
   }
 
@@ -73,6 +76,7 @@ export default function App() {
       {sheet && <EntitySheet mode={sheet} onClose={() => setSheet(null)} />}
       {help && <HelpSheet welcome={help === 'welcome'} onClose={closeHelp} onTour={openTour} />}
       {tour && <Tour onDone={finishTour} />}
+      <AchievementToasts />
     </GameProvider>
   )
 }
