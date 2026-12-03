@@ -7,6 +7,7 @@ import { EntitySheet, type SheetMode } from '@/components/EntitySheet'
 import { HelpSheet } from '@/components/HelpSheet'
 import { Tour } from '@/components/Tour'
 import { TodaySection } from '@/sections/TodaySection'
+import { CalendarSection } from '@/sections/CalendarSection'
 import { GoalsSection } from '@/sections/GoalsSection'
 import { CharacterSection } from '@/sections/CharacterSection'
 import { AchievementToasts } from '@/components/Achievements'
@@ -62,6 +63,7 @@ export default function App() {
         </button>
 
         {tab === 'today' && <TodaySection onEdit={(task) => setSheet({ kind: 'edit-task', task })} />}
+        {tab === 'calendar' && <CalendarSection />}
         {tab === 'goals' && (
           <GoalsSection
             onAddGoal={() => setSheet({ kind: 'add-goal' })}

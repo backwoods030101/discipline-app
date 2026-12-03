@@ -1,8 +1,9 @@
-import { CalendarCheck, HelpCircle, Plus, Target, User } from 'lucide-react'
+import { CalendarCheck, CalendarDays, HelpCircle, Plus, Target, User } from 'lucide-react'
 import type { Tab } from './TabBar'
 
 const NAV: { id: Tab; label: string; icon: typeof CalendarCheck }[] = [
   { id: 'today', label: 'Сегодня', icon: CalendarCheck },
+  { id: 'calendar', label: 'Календарь', icon: CalendarDays },
   { id: 'goals', label: 'Цели', icon: Target },
   { id: 'character', label: 'Герой', icon: User },
 ]
