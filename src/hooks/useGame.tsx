@@ -3,6 +3,7 @@ import type { ClassId, Difficulty, GameState, Goal, GoalStep, Task, TaskType } f
 import { CHALLENGE_REWARD_XP, FOUNDATION_PRESET, XP_BY_DIFFICULTY } from '@/game/data'
 import { challengeInfo, closeMissedDays, isCompleted, todayStr, xpWithMultiplier } from '@/game/engine'
 import { loadState, saveState, uid } from '@/game/storage'
+import { metrikaGoal } from '@/game/metrika'
 
 export interface NewTaskInput {
   type: TaskType
@@ -102,6 +103,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
       }
       return newState
     })
+    if (gained !== null) metrikaGoal('task_done')
     return gained
   }, [])
 
@@ -126,6 +128,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const addTask = useCallback((input: NewTaskInput) => {
+    metrikaGoal(input.type === 'habit' ? 'habit_add' : 'task_add')
     setState((s) => {
       const id = uid()
       return {
