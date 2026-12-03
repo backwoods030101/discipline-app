@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="46%" r="55%">
+      <stop offset="0%" stop-color="#d69900" stop-opacity=".35"/>
+      <stop offset="100%" stop-color="#d69900" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="blade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffd75e"/>
+      <stop offset="55%" stop-color="#f0a41a"/>
+      <stop offset="100%" stop-color="#cf8f00"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8b62a"/>
+      <stop offset="100%" stop-color="#8f6200"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="110" fill="#151515"/>
+  <circle cx="256" cy="235" r="215" fill="url(#glow)"/>
+
+  <!-- Пылающий клинок: левая половина + зеркальная правая -->
+  <g fill="url(#blade)">
+    <path d="M256 72
+             C 244 112 248 148 239 186
+             C 231 219 251 241 241 279
+             C 233 313 253 335 243 371
+             C 239 388 251 398 256 398
+             Z"/>
+    <path d="M256 72
+             C 268 112 264 148 273 186
+             C 281 219 261 241 271 279
+             C 279 313 259 335 269 371
+             C 273 388 261 398 256 398
+             Z"/>
+  </g>
+
+  <!-- Внутренний блик пламени -->
+  <path d="M256 108 C 250 140 254 168 248 200 C 243 228 254 250 247 282 C 243 310 253 330 256 360 Z"
+        fill="#ffe9a8" opacity=".75"/>
+
+  <!-- Гарда: два изогнутых рога -->
+  <path d="M194 402 C 216 388 238 388 256 400" fill="none" stroke="url(#metal)" stroke-width="16" stroke-linecap="round"/>
+  <path d="M318 402 C 296 388 274 388 256 400" fill="none" stroke="url(#metal)" stroke-width="16" stroke-linecap="round"/>
+
+  <!-- Рукоять -->
+  <rect x="248" y="402" width="16" height="48" rx="7" fill="url(#metal)"/>
+
+  <!-- Навершие-ромб -->
+  <path d="M256 458 L 270 476 L 256 494 L 242 476 Z" fill="url(#metal)"/>
+</svg>
