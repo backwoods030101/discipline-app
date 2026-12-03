@@ -1,9 +1,10 @@
-import { CalendarCheck, Plus, Target, User } from 'lucide-react'
+import { CalendarCheck, CalendarDays, Plus, Target, User } from 'lucide-react'
 
-export type Tab = 'today' | 'goals' | 'character'
+export type Tab = 'today' | 'calendar' | 'goals' | 'character'
 
 const TABS: { id: Tab; label: string; icon: typeof CalendarCheck }[] = [
   { id: 'today', label: 'Сегодня', icon: CalendarCheck },
+  { id: 'calendar', label: 'Календарь', icon: CalendarDays },
   { id: 'goals', label: 'Цели', icon: Target },
   { id: 'character', label: 'Герой', icon: User },
 ]
@@ -15,7 +16,7 @@ export function TabBar({ tab, onTab, onAdd }: { tab: Tab; onTab: (t: Tab) => voi
       className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
       aria-label="Основная навигация"
     >
-      <div className="mx-auto grid max-w-md grid-cols-4 items-center">
+      <div className="mx-auto grid max-w-md grid-cols-5 items-center">
         {TABS.slice(0, 2).map(({ id, label, icon: Icon }) => (
           <TabButton key={id} active={tab === id} onClick={() => onTab(id)} label={label} icon={<Icon size={20} />} />
         ))}
@@ -30,12 +31,9 @@ export function TabBar({ tab, onTab, onAdd }: { tab: Tab; onTab: (t: Tab) => voi
             <Plus size={26} strokeWidth={2.5} />
           </button>
         </div>
-        <TabButton
-          active={tab === 'character'}
-          onClick={() => onTab('character')}
-          label="Герой"
-          icon={<User size={20} />}
-        />
+        {TABS.slice(2).map(({ id, label, icon: Icon }) => (
+          <TabButton key={id} active={tab === id} onClick={() => onTab(id)} label={label} icon={<Icon size={20} />} />
+        ))}
       </div>
     </nav>
   )
