@@ -29,7 +29,7 @@ export function Sidebar({
         </div>
       </div>
 
-      <nav className="flex flex-col gap-1" aria-label="Основная навигация">
+      <nav data-tour="tabs" className="flex flex-col gap-1" aria-label="Основная навигация">
         {NAV.map(({ id, label, icon: Icon }) => (
           <button
             key={id}
@@ -48,6 +48,7 @@ export function Sidebar({
 
       <button
         type="button"
+        data-tour="add"
         onClick={onAdd}
         className="mt-6 flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-md bg-primary text-[12px] font-bold uppercase tracking-[0.18em] text-primary-foreground transition-all duration-150 hover:brightness-110 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       >

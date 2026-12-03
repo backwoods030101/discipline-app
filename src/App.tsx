@@ -5,11 +5,13 @@ import { TabBar, type Tab } from '@/components/TabBar'
 import { Sidebar } from '@/components/Sidebar'
 import { EntitySheet, type SheetMode } from '@/components/EntitySheet'
 import { HelpSheet } from '@/components/HelpSheet'
+import { Tour } from '@/components/Tour'
 import { TodaySection } from '@/sections/TodaySection'
 import { GoalsSection } from '@/sections/GoalsSection'
 import { CharacterSection } from '@/sections/CharacterSection'
 
 const ONBOARDED_KEY = 'discipline-path-onboarded'
+const TOUR_KEY = 'discipline-path-tour-done'
 
 export default function App() {
   const [tab, setTab] = useState<Tab>('today')
@@ -17,10 +19,23 @@ export default function App() {
   const [help, setHelp] = useState<'welcome' | 'help' | null>(() =>
     localStorage.getItem(ONBOARDED_KEY) ? null : 'welcome',
   )
+  const [tour, setTour] = useState(false)
 
-  const closeHelp = () => {
+  const closeHelp = (startTour: boolean) => {
     localStorage.setItem(ONBOARDED_KEY, '1')
     setHelp(null)
+    if (startTour && !localStorage.getItem(TOUR_KEY)) setTour(true)
+  }
+
+  const openTour = () => {
+    setHelp(null)
+    localStorage.setItem(ONBOARDED_KEY, '1')
+    setTour(true)
+  }
+
+  const finishTour = () => {
+    localStorage.setItem(TOUR_KEY, '1')
+    setTour(false)
   }
 
   return (
@@ -56,7 +71,8 @@ export default function App() {
       <TabBar tab={tab} onTab={setTab} onAdd={() => setSheet({ kind: 'add', taskType: 'habit' })} />
 
       {sheet && <EntitySheet mode={sheet} onClose={() => setSheet(null)} />}
-      {help && <HelpSheet welcome={help === 'welcome'} onClose={closeHelp} />}
+      {help && <HelpSheet welcome={help === 'welcome'} onClose={closeHelp} onTour={openTour} />}
+      {tour && <Tour onDone={finishTour} />}
     </GameProvider>
   )
 }

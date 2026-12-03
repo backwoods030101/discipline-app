@@ -134,6 +134,34 @@
       opacity: 1;
     }
   }
+
+  /* Обучение: подсветка цели и карточка подсказки */
+  .tour-spot {
+    position: fixed;
+    border: 2px solid hsl(var(--primary));
+    border-radius: 12px;
+    box-shadow:
+      0 0 0 9999px rgba(8, 6, 4, 0.78),
+      0 0 24px rgba(214, 153, 0, 0.3);
+    pointer-events: none;
+    animation: tour-glow 2s ease-in-out infinite;
+  }
+  @keyframes tour-glow {
+    0%,
+    100% {
+      box-shadow:
+        0 0 0 9999px rgba(8, 6, 4, 0.78),
+        0 0 16px rgba(214, 153, 0, 0.2);
+    }
+    50% {
+      box-shadow:
+        0 0 0 9999px rgba(8, 6, 4, 0.78),
+        0 0 28px rgba(214, 153, 0, 0.4);
+    }
+  }
+  .tour-tip {
+    animation: rise-in 0.2s ease-out both;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -142,7 +170,9 @@
   .check-pop,
   .flame-pulse,
   .sheet-in,
-  .backdrop-in {
+  .backdrop-in,
+  .tour-spot,
+  .tour-tip {
     animation: none;
   }
   * {

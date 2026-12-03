@@ -36,7 +36,7 @@ export function TodaySection({ onEdit }: { onEdit: (task: Task) => void }) {
           {DATE_FMT.format(new Date())}
         </p>
 
-        <div className="mt-4 flex items-center gap-4">
+        <div data-tour="level" className="mt-4 flex items-center gap-4">
           <div className="flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-md border border-primary/50 bg-card">
             <span className="text-[9px] uppercase tracking-widest text-muted-foreground">ур.</span>
             <span className="-mt-0.5 font-display text-[24px] font-bold leading-none text-primary">{lvl.level}</span>
@@ -52,7 +52,7 @@ export function TodaySection({ onEdit }: { onEdit: (task: Task) => void }) {
           </div>
         </div>
 
-        <div className="mt-4 flex items-center gap-2">
+        <div data-tour="streak" className="mt-4 flex items-center gap-2">
           <span className="flex items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1.5 text-[12px] tabular-nums">
             <Flame size={14} className={`text-primary ${profile.streak >= 3 ? 'flame-pulse' : ''}`} aria-hidden />
             {profile.streak} {pluralDays(profile.streak)}
@@ -66,7 +66,7 @@ export function TodaySection({ onEdit }: { onEdit: (task: Task) => void }) {
       </header>
 
       {/* Итог дня */}
-      <div className="mt-6 rounded-md border border-border bg-card p-4">
+      <div data-tour="day-progress" className="mt-6 rounded-md border border-border bg-card p-4">
         <div className="mb-2 flex items-baseline justify-between">
           <span className="text-[12px] uppercase tracking-wider text-muted-foreground">Ход дня</span>
           <span className="text-[13px] tabular-nums">
@@ -85,16 +85,18 @@ export function TodaySection({ onEdit }: { onEdit: (task: Task) => void }) {
       </div>
 
       {/* Привычки */}
-      <SectionTitle>Привычки</SectionTitle>
-      {habits.length === 0 ? (
-        <Empty text="Привычек на сегодня нет. Добавь первую через «+»." />
-      ) : (
-        <div>
-          {habits.map((t) => (
-            <TaskRow key={t.id} task={t} done={doneIds.has(t.id)} onEdit={onEdit} />
-          ))}
-        </div>
-      )}
+      <div data-tour="habits">
+        <SectionTitle>Привычки</SectionTitle>
+        {habits.length === 0 ? (
+          <Empty text="Привычек на сегодня нет. Добавь первую через «+»." />
+        ) : (
+          <div>
+            {habits.map((t) => (
+              <TaskRow key={t.id} task={t} done={doneIds.has(t.id)} onEdit={onEdit} />
+            ))}
+          </div>
+        )}
+      </div>
 
       {/* Задачи */}
       <SectionTitle>Задачи на сегодня</SectionTitle>
@@ -111,8 +113,10 @@ export function TodaySection({ onEdit }: { onEdit: (task: Task) => void }) {
       {planned.length === 0 && <FoundationEmpty />}
 
       {/* Вечерний ритуал */}
-      <SectionTitle>Вечерний ритуал</SectionTitle>
-      <EveningRitual />
+      <div data-tour="ritual">
+        <SectionTitle>Вечерний ритуал</SectionTitle>
+        <EveningRitual />
+      </div>
     </div>
   )
 }

@@ -4,14 +4,22 @@ import { CHALLENGE_DAYS, CHALLENGE_REWARD_XP, CLASSES, FOUNDATION_PRESET, XP_BY_
 import { useGame } from '@/hooks/useGame'
 import { ClassIcon } from './ui-bits'
 
-export function HelpSheet({ welcome, onClose }: { welcome?: boolean; onClose: () => void }) {
+export function HelpSheet({
+  welcome,
+  onClose,
+  onTour,
+}: {
+  welcome?: boolean
+  onClose: (startTour: boolean) => void
+  onTour: () => void
+}) {
   const overlayRef = useRef<HTMLDivElement>(null)
   const { addFoundation } = useGame()
   const [foundationAdded, setFoundationAdded] = useState<number | null>(null)
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
+      if (e.key === 'Escape') onClose(false)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -22,7 +30,7 @@ export function HelpSheet({ welcome, onClose }: { welcome?: boolean; onClose: ()
       ref={overlayRef}
       className="backdrop-in fixed inset-0 z-40 flex items-end justify-center bg-black/60 sm:items-center"
       onClick={(e) => {
-        if (e.target === overlayRef.current) onClose()
+        if (e.target === overlayRef.current) onClose(false)
       }}
       role="dialog"
       aria-modal="true"
@@ -43,7 +51,7 @@ export function HelpSheet({ welcome, onClose }: { welcome?: boolean; onClose: ()
           </div>
           <button
             type="button"
-            onClick={onClose}
+            onClick={() => onClose(false)}
             aria-label="Закрыть"
             className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
@@ -134,11 +142,21 @@ export function HelpSheet({ welcome, onClose }: { welcome?: boolean; onClose: ()
 
         <button
           type="button"
-          onClick={onClose}
+          onClick={() => onClose(Boolean(welcome))}
           className="mt-6 min-h-[48px] w-full cursor-pointer rounded-md bg-primary text-[13px] font-bold uppercase tracking-[0.18em] text-primary-foreground transition-all duration-150 hover:brightness-110 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-popover"
         >
           {welcome ? 'Начать путь' : 'Понятно'}
         </button>
+
+        {!welcome && (
+          <button
+            type="button"
+            onClick={onTour}
+            className="mt-2 flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-md border border-border text-[12px] font-bold uppercase tracking-[0.18em] text-muted-foreground transition-colors duration-150 hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            Пройти тур по экрану
+          </button>
+        )}
       </div>
     </div>
   )
