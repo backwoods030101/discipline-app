@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Свечная тёмная тема: глубокая тень + янтарь */
+    --background: 30 6% 8%; /* #151515 */
+    --foreground: 26 76% 95%; /* #fef1e8 */
+    --card: 30 9% 10.5%;
+    --card-foreground: 26 76% 95%;
+    --popover: 30 10% 11%;
+    --popover-foreground: 26 76% 95%;
+    --primary: 41 100% 42%; /* #d69900 */
+    --primary-foreground: 30 6% 8%;
+    --secondary: 30 8% 14%;
+    --secondary-foreground: 26 76% 95%;
+    --muted: 30 8% 14%;
+    --muted-foreground: 28 14% 53%; /* #988575 */
+    --accent: 41 100% 42%;
+    --accent-foreground: 30 6% 8%;
+    --destructive: 8 62% 47%;
+    --destructive-foreground: 26 76% 95%;
+    --border: 30 9% 17%;
+    --input: 30 9% 20%;
+    --ring: 41 100% 42%;
+    --radius: 0.625rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100dvh;
+  }
+  .font-display {
+    font-family: 'Cormorant', 'Times New Roman', serif;
+  }
+}
+
+@layer utilities {
+  /* Появление блоков: подъём на 10px */
+  .rise-in {
+    animation: rise-in 0.25s ease-out both;
+  }
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Всплывающее "+XP" при выполнении задачи */
+  .xp-float {
+    animation: xp-float 0.9s ease-out both;
+  }
+  @keyframes xp-float {
+    0% {
+      opacity: 0;
+      transform: translateY(4px) scale(0.9);
+    }
+    15% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-26px) scale(1.02);
+    }
+  }
+
+  /* Мягкая вспышка чекбокса */
+  .check-pop {
+    animation: check-pop 0.25s ease-out both;
+  }
+  @keyframes check-pop {
+    from {
+      transform: scale(0.6);
+    }
+    60% {
+      transform: scale(1.12);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+
+  /* Пульс огня серии */
+  .flame-pulse {
+    animation: flame-pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes flame-pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.72;
+    }
+  }
+
+  .sheet-in {
+    animation: sheet-in 0.25s ease-out both;
+  }
+  @keyframes sheet-in {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+  .backdrop-in {
+    animation: backdrop-in 0.2s ease-out both;
+  }
+  @keyframes backdrop-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise-in,
+  .xp-float,
+  .check-pop,
+  .flame-pulse,
+  .sheet-in,
+  .backdrop-in {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Тонкий скроллбар под тёмную тему */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(30 9% 22%);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
