@@ -2,6 +2,10 @@
 
 Геймифицированный трекер дисциплины и привычек (PWA). Выполняешь реальные задачи — получаешь опыт, прокачиваешь класс персонажа, держишь серию дней и HP.
 
+**Приложение: https://put-discipliny.ru**
+
+Telegram-канал: https://t.me/path_of_discipline
+
 ## Возможности
 
 - **5 классов**: Воин, Мудрец, Торговец, Монах, Дипломат — у каждого 10 рангов до «Легенды»
@@ -34,10 +38,11 @@ npm run build   # dist/
 
 ## Деплой
 
-GitHub Actions (`.github/workflows/pages.yml`) собирает проект и публикует на GitHub Pages при пуше в `main`.
+GitHub Actions (`.github/workflows/pages.yml`) собирает проект и публикует на GitHub Pages при пуше в `main`. Свой домен подключается файлом `public/CNAME`.
 
-После включения Pages (Settings → Pages → Source: GitHub Actions) приложение доступно по адресу:
+Приложение доступно по адресам:
 
 ```
-https://backwoods030101.github.io/discipline-app/
+https://put-discipliny.ru
+https://backwoods030101.github.io/discipline-app/ (редирект на домен)
 ```
