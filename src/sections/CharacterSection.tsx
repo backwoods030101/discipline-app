@@ -4,6 +4,9 @@ import { useGame } from '@/hooks/useGame'
 import { addDays, classRank, levelFromXP, parseDate, plannedTasks, todayStr } from '@/game/engine'
 import { CLASSES, streakMultiplier } from '@/game/data'
 import { ClassIcon, ProgressBar, SectionTitle } from '@/components/ui-bits'
+import { Achievements } from '@/components/Achievements'
+import { Heatmap } from '@/components/Heatmap'
+import { ShareCardButton } from '@/components/ShareCard'
 
 export function CharacterSection() {
   const { state, today } = useGame()
@@ -43,6 +46,7 @@ export function CharacterSection() {
   const weekPlanned = weekStats.reduce((s, d) => s + d.planned, 0)
   const weekCompleted = weekStats.reduce((s, d) => s + d.completed, 0)
   const weekRate = weekPlanned > 0 ? Math.round((weekCompleted / weekPlanned) * 100) : 0
+  const weekPerfect = weekStats.filter((d) => d.planned > 0 && d.completed === d.planned).length
   const maxDayXP = Math.max(1, ...weekStats.map((d) => d.xp))
 
   return (
@@ -86,6 +90,8 @@ export function CharacterSection() {
             </p>
           </div>
         </div>
+
+        <ShareCardButton />
       </header>
 
       {/* Неделя */}
@@ -105,12 +111,21 @@ export function CharacterSection() {
             </div>
           ))}
         </div>
-        <div className="mt-3 grid grid-cols-3 gap-2 border-t border-border pt-3 text-center">
+        <div className="mt-3 grid grid-cols-2 gap-2 border-t border-border pt-3 text-center md:grid-cols-4">
           <Stat label="XP за неделю" value={String(weekXP)} accent />
           <Stat label="Выполнено" value={`${weekRate}%`} />
+          <Stat label="Идеальных дней" value={String(weekPerfect)} />
           <Stat label="Лучшая серия" value={String(profile.bestStreak)} />
         </div>
       </div>
+
+      {/* Тепловая карта */}
+      <SectionTitle>Карта пути · 13 недель</SectionTitle>
+      <Heatmap />
+
+      {/* Достижения */}
+      <SectionTitle>Достижения</SectionTitle>
+      <Achievements />
 
       {/* Классы */}
       <SectionTitle right={<TrendingUp size={14} className="text-muted-foreground" aria-hidden />}>Пути прокачки</SectionTitle>
